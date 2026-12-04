@@ -1,11 +1,11 @@
 package com.example.studentrecords.util
 
-import androidx.compose.runtime.Composable
-import com.example.studentrecords.StudentViewModel
-import androidx.compose.material3.Text
-
-
+// Returns an error message, or null when the input is valid.
 fun validateStudent(name: String, course: String, yearText: String): String? {
-// TODO: Member 2 - return an error message, or null when valid
+    if (name.isBlank()) return "Name cannot be blank"
+    if (course.isBlank()) return "Course cannot be blank"
+    val year = yearText.trim().toIntOrNull()
+        ?: return "Year level must be a number"
+    if (year !in 1..5) return "Year level must be from 1 to 5"
     return null
 }
